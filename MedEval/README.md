@@ -12,14 +12,6 @@
 
 ---
 
-## 🌐 Demo
-
-The hosted demo (previously at `medeval.rajkumarai.dev`) is currently offline. To run it yourself, see [Local Development](#-local-development).
-
-![MedEval Patient View](docs/screenshot-patient.png)
-
----
-
 ## 🧠 The Key Idea
 
 LLMs hallucinate. In healthcare, hallucinating an urgency level can kill someone.
@@ -126,8 +118,8 @@ docker compose up
 Images are published to Docker Hub:
 
 ```bash
-docker pull raja1566/medeval-backend:latest
-docker pull raja1566/medeval-frontend:latest
+docker pull iti06/medeval-backend:latest
+docker pull iti06/medeval-frontend:latest
 ```
 
 On the EC2 host:
@@ -140,8 +132,8 @@ In production, an **Nginx reverse proxy** on the host terminates TLS (Let's Encr
 auto-renewing) and routes traffic:
 
 ```
-https://medeval.rajkumarai.dev/      → frontend container (:5173)
-https://medeval.rajkumarai.dev/api/  → backend container  (:8000)
+https://medeval.itishacodes.dev/      → frontend container (:5173)
+https://medeval.itishcodes.dev/api/  → backend container  (:8000)
 ```
 
 See [`docker-compose.yml`](docker-compose.yml) for the full configuration.
@@ -221,24 +213,6 @@ The harness runs in **GitHub Actions** on every change to the agent, rules, or d
 
 ---
 
-## 🗺️ Roadmap
-
-- **Phase 1** ✅ Live triage app (rules engine + LLM extraction + LLM explanation + UI + HTTPS deploy)
-- **Phase 2** ✅ Evaluation harness — 50-case ESI dataset, safety-aware scoring, GitHub Actions CI, published as [`medeval-harness`](https://pypi.org/project/medeval-harness/) on PyPI
-- **Phase 3** ⬜ Multi-provider LLM router (Claude, GPT, Gemini) with cost dashboard. Deterministic rules published as `triage-rules` on PyPI.
-
----
-
 ## ⚠️ Disclaimer
 
-**MedEval is a portfolio project. It is NOT a medical device, has not been reviewed by any regulator, and must not be used for real clinical decisions.** All examples and screenshots use synthetic data.
-
----
-
-## 📜 License
-
-MIT — see [`LICENSE`](LICENSE) (forthcoming).
-
----
-
-Built by [Rajkumar N](https://github.com/Rajkumar2002-Rk).
+**MedEval is a portfolio project. It is NOT a medical device, has not been reviewed by any regulator, and must not be used for real clinical decisions.**
